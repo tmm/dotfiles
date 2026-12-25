@@ -81,6 +81,7 @@ in
     ./amp.nix
     ./ghostty.nix
     ./git.nix
+    ./opencode.nix
     ./shell.nix
   ];
   programs.atuin = {
