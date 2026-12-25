@@ -793,7 +793,7 @@ return {
               { "<leader>co", require("util.lsp").action["source.organizeImports"], desc = "Organize Imports", has = "codeAction",
                 enabled = function(buf)
                   local code_actions = vim.tbl_filter(function(action)
-                    return action:find("^source%.organizeImports%.?$")
+                    return action:find("^source%.organizeImports%.?")
                   end, require("util.lsp").code_actions({ bufnr = buf }))
                   return #code_actions > 0
                 end },
@@ -1030,7 +1030,7 @@ return {
                 function()
                   require("util.lsp").execute({
                     command = "typescript.findAllFileReferences",
-                    arguments = { vim.uri_from_bufnr(0) },
+                    arguments = { require("util.init").uri.from_buf(0) },
                     open = true,
                   })
                 end,
@@ -1122,7 +1122,7 @@ return {
                   })
                 end
 
-                local fname = vim.uri_to_fname(uri)
+                local fname = require("util.init").uri.to_fname(uri)
                 client:request("workspace/executeCommand", {
                   command = "typescript.tsserverRequest",
                   arguments = {

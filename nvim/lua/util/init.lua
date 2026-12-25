@@ -1,6 +1,10 @@
 local LazyUtil = require("lazy.core.util")
 
 local M = {}
+M.uri = vim.uri or {
+  from_buf = vim.uri_from_bufnr,
+  to_fname = vim.uri_to_fname,
+}
 
 function M.is_win()
   return vim.uv.os_uname().sysname:find("Windows") ~= nil

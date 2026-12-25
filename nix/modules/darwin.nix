@@ -25,7 +25,10 @@
       "mas"
       "xcode-build-server"
     ]
-    ++ lib.optionals (host.profile == "personal") [ "planetscale/tap/pscale" ];
+    ++ lib.optionals (host.profile == "personal") [
+      "anomalyco/tap/opencode-v2"
+      "planetscale/tap/pscale"
+    ];
 
     onActivation = {
       cleanup = "none";
@@ -39,7 +42,6 @@
       "aldente"
       "amp-app"
       "anomalyco/tap/hex"
-      "bettercmdtab@beta"
       "betterdisplay"
       "cleanshot"
       "daisydisk"
@@ -48,7 +50,6 @@
       "flux-app"
       "ghostty@tip"
       "google-chrome"
-      "lookaway"
       "orbstack"
       "paper-design"
       "pixelsnap"
@@ -56,7 +57,6 @@
       "slack"
       "sublime-text"
       "vlc"
-      "zoom"
     ]
     ++ (
       if host.profile == "personal" then
@@ -69,12 +69,13 @@
           "thunderbird"
         ]
       else
-        [ ]
+        [
+        ]
     );
 
     masApps = {
       "1Password for Safari" = 1569813296;
-      "Pure Paste" = 1611378436;
+      # "Pure Paste" = 1611378436;
       BetterSnapTool = 417375580;
       Dato = 1470584107;
       Flighty = 1358823008;
@@ -123,7 +124,7 @@
         app = "/Applications/Firefox.app";
       }
       {
-        app = "/Applications/Rex Beta.app";
+        app = "/Applications/Rex.app";
       }
     ];
     dock.show-process-indicators = true;
